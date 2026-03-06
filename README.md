@@ -27,7 +27,7 @@ database = "MYSQL"
 url = ""
 username = ""
 password = ""
-properties = []
+properties = {}
 maxPoolSize = 10
 connectionTimeout = 60000
 ```
@@ -44,7 +44,7 @@ database = "MARIADB"
 url = ""
 username = ""
 password = ""
-properties = []
+properties = {}
 maxPoolSize = 10
 connectionTimeout = 60000
 ```
@@ -59,7 +59,7 @@ database = "POSTGRESQL"
 url = ""
 username = ""
 password = ""
-properties = []
+properties = {}
 maxPoolSize = 10
 connectionTimeout = 60000
 ```
@@ -73,8 +73,8 @@ database = "SQLITE"
 
 ## Connector properties
 
-For some databases, such as MySQL, you can provide properties to the database connector. For each property, add a string entry to the `properties` array.
+For some databases, such as MySQL and MariaDB, you can provide properties to the database connector with a TOML inline table.
 
 ```toml
-properties = ["useJDBCCompliantTimezoneShift=true", "useLegacyDatetimeCode=false", "serverTimezone=UTC"]
+properties = { serverTimezone = "UTC", connectionCollation = "utf8mb4_unicode_ci" }
 ```
